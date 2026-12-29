@@ -1,6 +1,6 @@
 # Quadcopter Simulator (offline)
 
-Open index.html in a modern browser. No packages, server, serial port, firmware or hardware are used. Click **Gains & Parameters** to modify simulation length, step, initial position, position reference, physical parameters, gains and modeled limits; click **Run simulation** to rerun. **Scopes** shows all four requested measurements; **3D trajectory** is a rotatable orthographic projection with equal axis scales. Restore defaults resets all editable values.
+Open Simulator.html in a modern browser. No packages, server, serial port, firmware or hardware are used. Click **Gains & Parameters** to modify simulation length, step, initial position, position reference, physical parameters, gains and modeled limits; click **Run simulation** to rerun. **Scopes** shows all four requested measurements; **3D trajectory** is a rotatable orthographic projection with equal axis scales. Restore defaults resets all editable values.
 
 ## Source and model
 Reference: Quadcopter_DynamicsAndControl_Derivation.md §§2.2, 3, 4.1–4.7, 6.2. The worked example is used as the baseline; no quadcopter Simulink file was found in the walked Desktop Project tree. Initial state and target come from the Dec 29 request (zero initial angles, body rates, and velocities; initial position 0,0,0; reference 100,100,20 m; duration 60 s). Yaw reference fixed to zero to retain the document's horizontal pairing.

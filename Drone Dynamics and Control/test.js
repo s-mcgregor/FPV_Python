@@ -17,6 +17,6 @@ assert(a.data.every(x=>x.speed.every(v=>Number.isFinite(v)&&v>=0&&v<=Math.sqrt(B
 const c=simulate({...Base,xRef:2,yRef:-3,zRef:1,seconds:10});
 assert.equal(c.error,null);assert(c.s[0]>0&&c.s[1]<0&&c.s[2]>0);
 assert.throws(()=>simulate({...Base,m:0}));
-new vm.Script(fs.readFileSync(__dirname+'/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);
+new vm.Script(fs.readFileSync(__dirname+'/Simulator.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);
 console.log("Passed hover, sign convention, default target, half-step convergence, bounded modeled speeds, changed reference, input validation, and UI script syntax tests.");
 
