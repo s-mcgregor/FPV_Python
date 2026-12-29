@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {Base,controller,plant,simulate}=require('./model');
+const s=Array(12).fill(0);
+const hover=controller(s,{...Base,xRef:0,yRef:0,zRef:0});
+assert.deepEqual(hover.gamma,[24525,24525,24525,24525]);
+assert(plant(s,hover.gamma,Base).every(v=>v===0));
+const forward=controller(s,{...Base,xRef:1,yRef:0,zRef:0});
+assert(forward.gamma[1]>forward.gamma[3]);
+const right=controller(s,{...Base,xRef:0,yRef:1,zRef:0});
+assert(right.gamma[0]<right.gamma[2]);
+const a=simulate(Base),b=simulate({...Base,dt:.0025});
+assert.equal(a.error,null); assert.equal(a.t,60);
+assert.equal(b.error,null);assert(a.s.slice(0,3).every((v,i)=>Math.abs(v-b.s[i])<1e-4));
+assert(Math.hypot(a.s[0]-100,a.s[1]-100,a.s[2]-20)<.25);
+assert(a.data.every(x=>x.speed.every(v=>Number.isFinite(v)&&v>=0&&v<=Math.sqrt(Base.gammaMax))));
+const c=simulate({...Base,xRef:2,yRef:-3,zRef:1,seconds:10});
+assert.equal(c.error,null);assert(c.s[0]>0&&c.s[1]<0&&c.s[2]>0);
+assert.throws(()=>simulate({...Base,m:0}));
+new vm.Script(fs.readFileSync(__dirname+'/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);
+console.log("Passed hover, sign convention, default target, half-step convergence, bounded modeled speeds, changed reference, input validation, and UI script syntax tests.");
+
